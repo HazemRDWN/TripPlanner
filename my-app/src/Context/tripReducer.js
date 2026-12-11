@@ -219,3 +219,64 @@ const applyAction = (trip, action) => {
     }
 
 }
+
+export function tripReducer(state, action) {
+
+    switch (action.type) {
+
+        case ActionTypes.HYDRATE:
+            return {
+                ...state,
+                past: [],
+                present: action.payload.trip,
+                future: [],
+                isHydrated: true
+            }
+
+        case ActionTypes.UNDO: {
+            if (state.past.length === 0) return state
+            const previous = state.past[state.past.length - 1]
+            return {
+                ...state,
+                past: state.past.slice(0, -1),
+                present: previous,
+                future: [state.present, ...state.future]
+            }
+        }
+
+        case ActionTypes.REDO: {
+            if (state.future.length === 0) return state
+            const [next, ...future] = state.future
+            return {
+                ...state,
+                past: [...state.past, state.present].slice(-HISTORY_LIMIT),
+                present: next,
+                future
+            }
+        }
+
+        case ActionTypes.ROLLBACK: {
+            const nextTrip = action.payload.snapshot
+            if (nextTrip === state.present) return state
+            return {
+                ...state,
+                past: [...state.past, state.present].slice(-HISTORY_LIMIT),
+                present: nextTrip,
+                future: []
+            }
+        }
+
+        default: {
+            const nextTrip = applyAction(state.present, action)
+            if (nextTrip === state.present) return state
+            return {
+                ...state,
+                past: [...state.past, state.present].slice(-HISTORY_LIMIT),
+                present: nextTrip,
+                future: []
+            }
+        }
+
+    }
+
+}

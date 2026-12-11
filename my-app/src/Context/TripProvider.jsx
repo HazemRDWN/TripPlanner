@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer } from 'react'
 import PropTypes from 'prop-types'
-import { actions, initialState, tripReducer } from '/tripReducer'
+import { actions, initialState, tripReducer } from './tripReducer'
 import { loadTrip, saveTrip } from '../services/storage'
 import { createTrip } from '../utils/helpers'
 

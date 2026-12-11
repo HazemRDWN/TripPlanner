@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import PropTypes from 'prop-types'
-import { useTrip } from './context/TripProvider'
-import { actions } from './context/tripReducer'
+import { useTrip } from '../context/TripProvider'
+import { actions } from '../context/tripReducer'
 import { formatCurrency, formatDuration, getDayTotals, isOverpacked } from '../utils/helpers'
 import InlineEditor from './InlineEditor'
 

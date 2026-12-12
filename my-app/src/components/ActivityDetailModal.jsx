@@ -4,42 +4,34 @@ import { buttonClass, dangerButtonClass, inputClass, tagOptions } from '../utils
 import { validateActivityDraft } from '../utils/validators'
 
 const toDraft = (activity) => ({
-
   title: activity?.title ?? '',
   notes: activity?.notes ?? '',
   duration: String(activity?.duration ?? 60),
   cost: String(activity?.cost ?? 0),
-  tags: activity?.tags ?? []
-
+  tags: activity?.tags ?? [],
 })
 
 export default function ActivityDetailModal({ activity = null, onSave, onDelete, onClose }) {
-
   const dialogRef = useRef(null)
   const [draft, setDraft] = useState(() => toDraft(activity))
   const [errors, setErrors] = useState({})
 
   useEffect(() => {
-
     const dialog = dialogRef.current
     if (dialog && !dialog.open) dialog.showModal()
-
   }, [])
 
   const setField = (field, value) => setDraft((current) => ({ ...current, [field]: value }))
 
   const toggleTag = (tag) =>
     setDraft((current) => ({
-
-        ...current,
-        tags: current.tags.includes(tag)
-            ? current.tags.filter((item) => item !== tag)
-            : [...current.tags, tag]
-        
+      ...current,
+      tags: current.tags.includes(tag)
+        ? current.tags.filter((item) => item !== tag)
+        : [...current.tags, tag],
     }))
 
   const handleSubmit = (event) => {
-
     event.preventDefault()
     const foundErrors = validateActivityDraft(draft)
     setErrors(foundErrors)
@@ -49,13 +41,11 @@ export default function ActivityDetailModal({ activity = null, onSave, onDelete,
       notes: draft.notes.trim(),
       duration: Number(draft.duration),
       cost: Number(draft.cost),
-      tags: draft.tags
+      tags: draft.tags,
     })
-
   }
 
   return (
-    
     <dialog
       ref={dialogRef}
       className="m-auto w-[90%] max-w-md rounded-lg border border-gray-500 bg-white p-4 text-gray-900 backdrop:bg-black/50 dark:bg-gray-800 dark:text-gray-100"
@@ -79,7 +69,11 @@ export default function ActivityDetailModal({ activity = null, onSave, onDelete,
           aria-describedby={errors.title ? 'activityTitleError' : undefined}
         />
         {errors.title && (
-          <p id="activityTitleError" className="text-sm text-red-700 dark:text-red-300" role="alert">
+          <p
+            id="activityTitleError"
+            className="text-sm text-red-700 dark:text-red-300"
+            role="alert"
+          >
             {errors.title}
           </p>
         )}
@@ -140,7 +134,6 @@ export default function ActivityDetailModal({ activity = null, onSave, onDelete,
         )}
 
         <fieldset className="rounded border border-gray-400 p-2">
-
           <legend className="px-1 font-medium">Category tags</legend>
           {tagOptions.map((tag) => (
             <label key={tag} htmlFor={`tag-${tag}`} className="mr-3 inline-flex items-center gap-1">
@@ -153,11 +146,9 @@ export default function ActivityDetailModal({ activity = null, onSave, onDelete,
               {tag}
             </label>
           ))}
-          
         </fieldset>
 
         <div className="mt-2 flex gap-2">
-
           <button type="submit" className={buttonClass}>
             Save
           </button>
@@ -165,30 +156,30 @@ export default function ActivityDetailModal({ activity = null, onSave, onDelete,
             Cancel
           </button>
           {activity && (
-            <button type="button" className={dangerButtonClass} onClick={() => onDelete(activity.id)}>
+            <button
+              type="button"
+              className={dangerButtonClass}
+              onClick={() => onDelete(activity.id)}
+            >
               Delete
             </button>
           )}
-          
         </div>
       </form>
     </dialog>
-
   )
 }
 
 ActivityDetailModal.propTypes = {
-
-    activity: PropTypes.shape({
-        id: PropTypes.string.isRequired,
-        title: PropTypes.string,
-        notes: PropTypes.string,
-        duration: PropTypes.number,
-        cost: PropTypes.number,
-        tags: PropTypes.arrayOf(PropTypes.string),
-    }),
-    onSave: PropTypes.func.isRequired,
-    onDelete: PropTypes.func.isRequired,
-    onClose: PropTypes.func.isRequired
-
+  activity: PropTypes.shape({
+    id: PropTypes.string.isRequired,
+    title: PropTypes.string,
+    notes: PropTypes.string,
+    duration: PropTypes.number,
+    cost: PropTypes.number,
+    tags: PropTypes.arrayOf(PropTypes.string),
+  }),
+  onSave: PropTypes.func.isRequired,
+  onDelete: PropTypes.func.isRequired,
+  onClose: PropTypes.func.isRequired,
 }

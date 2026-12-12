@@ -4,18 +4,14 @@ import PropTypes from 'prop-types'
 const autoDismissMs = 5000
 
 export default function Toast({ message, type = 'info', onClose }) {
-
-    useEffect(() => {
-
-        const timerId = setTimeout(onClose, autoDismissMs)
-        return () => clearTimeout(timerId)
-        
+  useEffect(() => {
+    const timerId = setTimeout(onClose, autoDismissMs)
+    return () => clearTimeout(timerId)
   }, [message, onClose])
 
   const isError = type === 'error'
 
   return (
-
     <div
       role={isError ? 'alert' : 'status'}
       className={`fixed right-4 bottom-4 z-50 flex max-w-sm items-start gap-3 rounded-lg border p-3 shadow-lg ${
@@ -34,14 +30,11 @@ export default function Toast({ message, type = 'info', onClose }) {
         <span aria-hidden="true">X</span>
       </button>
     </div>
-    
   )
 }
 
 Toast.propTypes = {
-
-    message: PropTypes.string.isRequired,
-    type: PropTypes.oneOf(['info', 'error']),
-    onClose: PropTypes.func.isRequired
-  
+  message: PropTypes.string.isRequired,
+  type: PropTypes.oneOf(['info', 'error']),
+  onClose: PropTypes.func.isRequired,
 }

@@ -1,8 +1,41 @@
-.board { display: flex; gap: 1rem; align-items: flex-start; overflow-x: auto; padding: 1rem 0; }
-.day-column { min-width: 280px; border: 1px solid #767676; border-radius: 8px; padding: 0.75rem; }
-.day-totals { margin: 0.25rem 0; font-size: 0.9rem; }
-.overpacked-warning { color: #b00020; font-weight: 600; }
-.empty-state { color: #595959; font-style: italic; }
-.skeleton-board { display: flex; gap: 1rem; }
-.skeleton-column { width: 280px; height: 200px; border-radius: 8px; background: #e0e0e0; animation: pulse 1.2s infinite; }
-@keyframes pulse { 50% { opacity: 0.5; } }
+.board {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding: 1rem 0;
+}
+.day-column {
+  min-width: 280px;
+  border: 1px solid #767676;
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+.day-totals {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+}
+.overpacked-warning {
+  color: #b00020;
+  font-weight: 600;
+}
+.empty-state {
+  color: #595959;
+  font-style: italic;
+}
+.skeleton-board {
+  display: flex;
+  gap: 1rem;
+}
+.skeleton-column {
+  width: 280px;
+  height: 200px;
+  border-radius: 8px;
+  background: #e0e0e0;
+  animation: pulse 1.2s infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

@@ -14,7 +14,9 @@ export function TripProvider({ children }) {
     const [state, dispatch] = useReducer(tripReducer, initialState)
 
     useEffect(() => {
+
         dispatch(actions.hydrate(loadTrip() ?? createTrip()))
+        
     }, [])
 
     useEffect(() => {
@@ -49,15 +51,14 @@ export function TripProvider({ children }) {
 TripProvider.propTypes = {
 
     children: PropTypes.node.isRequired
-
+    
 }
 
-export const useTrip = () => {
-
+// eslint-disable-next-line react-refresh/only-export-components
+export function useTrip() {
     const context = useContext(TripContext)
     if (context === null) {
         throw new Error('useTrip must be used inside <TripProvider>')
     }
     return context
-
 }

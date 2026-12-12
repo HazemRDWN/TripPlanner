@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { inputClass } from '../utils/helpers'
 import PropTypes from 'prop-types'
 
 export default function InlineEditor({ value, onSave, label }) {
@@ -46,7 +47,7 @@ export default function InlineEditor({ value, onSave, label }) {
 
             <button
                 type="button"
-                className="inline-editor-button"
+                className="rounded text-left text-lg font-semibold hover:underline focus-visible:outline-2 focus-visible:outline-blue-600"
                 onClick={startEditing}
                 aria-label={`${label}: ${value}. Press to rename`}
             >
@@ -61,14 +62,14 @@ export default function InlineEditor({ value, onSave, label }) {
 
         <input
         ref={inputRef}
-        className="inline-editor-input"
+        className={inputClass}
         value={draft}
         onChange={(event) => setDraft(event.target.value)}
         onBlur={commit}
         onKeyDown={handleKeyDown}
         aria-label={label}
         />
-
+    
     )
 
 }

@@ -48,7 +48,9 @@ export const clearTrip = () => {
 
         localStorage.removeItem(tripKey)
 
-    } catch { }
+    } catch {
+        return false
+    }
 
 }
 

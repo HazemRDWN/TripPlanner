@@ -1,5 +1,7 @@
 const now = () => new Date().toISOString()
 
+export const tagOptions = ['Transit', 'Food', 'Sightseeing', 'Hotel']
+
 export const createActivity = ({
 
     id = crypto.randomUUID(),
@@ -106,3 +108,9 @@ export const filterActivities = (activityList, query, selectedTags) => {
     })
 
 }
+
+export const buttonClass = 'rounded border border-gray-500 bg-gray-100 px-3 py-1 text-sm text-gray-900 hover:bg-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600'
+
+export const dangerButtonClass = 'rounded border border-red-700 bg-gray-100 px-3 py-1 text-sm text-red-700 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-red-300 dark:bg-gray-700 dark:text-red-300 dark:hover:bg-gray-600'
+
+export const inputClass = 'w-full rounded border border-gray-500 bg-white px-2 py-1 text-gray-900 dark:bg-gray-800 dark:text-gray-100'

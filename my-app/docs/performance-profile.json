@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-12",
+  "tool": "React Profiler",
+  "mode": "Vite development",
+  "dataset": {
+    "activeActivities": 501,
+    "virtualizedLists": 10,
+    "mountedActivityCards": 60,
+    "mountedCardsAfterMuseumFilter": 51
+  },
+  "samples": [
+    {
+      "id": "TripPlanner",
+      "phase": "mount",
+      "actualDurationMs": 5.7,
+      "baseDurationMs": 3.2
+    },
+    {
+      "id": "TripPlanner",
+      "phase": "update",
+      "actualDurationMs": 40.6,
+      "baseDurationMs": 31.2,
+      "note": "Initial trip hydration"
+    },
+    {
+      "id": "TripPlanner",
+      "phase": "update",
+      "actualDurationMs": 54.7,
+      "baseDurationMs": 43.8,
+      "note": "Filter query changed to museum"
+    }
+  ]
+}
